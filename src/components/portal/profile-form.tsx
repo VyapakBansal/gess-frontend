@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import { useMemo, useState, type FormEvent } from "react";
 import { Button } from "@/components/ui/button";
 import { FieldError, FormMessage, Input, Label, Textarea } from "@/components/ui/form";
-import { DESCRIPTION_MAX, STORAGE_BUCKETS } from "@/lib/constants";
+import { DESCRIPTION_MAX, STORAGE_BUCKETS, STORAGE_CACHE_CONTROL } from "@/lib/constants";
 import { optimizeImage } from "@/lib/image";
 import { createClient } from "@/lib/supabase/client";
 import type { TeamMember } from "@/lib/types";
@@ -75,7 +75,7 @@ export function ProfileForm({ profile }: { profile: TeamMember }) {
         const { error: uploadError } = await supabase.storage
           .from(STORAGE_BUCKETS.teamPhotos)
           .upload(uploadedPath, optimized, {
-            cacheControl: "3600",
+            cacheControl: STORAGE_CACHE_CONTROL,
             upsert: false,
             contentType: optimized.type,
           });
@@ -139,7 +139,14 @@ export function ProfileForm({ profile }: { profile: TeamMember }) {
         <div className="space-y-3">
           <div className="relative aspect-[4/5] overflow-hidden border border-gess-border bg-gess-surface">
             {preview ? (
-              <Image src={preview} alt="" fill className="object-cover" unoptimized={preview.startsWith("blob:")} />
+              <Image
+                src={preview}
+                alt=""
+                fill
+                sizes="180px"
+                className="object-cover"
+                unoptimized={preview.startsWith("blob:")}
+              />
             ) : (
               <div className="flex h-full items-end p-3 text-meta text-gess-muted">NO PHOTO</div>
             )}

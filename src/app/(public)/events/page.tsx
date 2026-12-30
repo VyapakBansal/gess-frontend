@@ -12,8 +12,6 @@ export const metadata: Metadata = {
   description: "Upcoming and past GESS events, workshops, and industry nights.",
 };
 
-export const revalidate = 21600;
-
 export default async function EventsPage() {
   const [featured, upcoming, past] = await Promise.all([
     getFeaturedEvent(),

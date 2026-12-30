@@ -15,6 +15,14 @@ export function EventsTable({ events }: { events: EventRecord[] }) {
   const [pendingId, setPendingId] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
 
+  async function revalidatePublicEvents() {
+    await fetch("/api/portal/revalidate", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ table: "events" }),
+    }).catch(() => null);
+  }
+
   async function toggleField(
     event: EventRecord,
     patch: Partial<Pick<EventRecord, "status" | "is_featured">>,
@@ -30,6 +38,7 @@ export function EventsTable({ events }: { events: EventRecord[] }) {
     if (updateError) {
       setError(updateError.message);
     } else {
+      await revalidatePublicEvents();
       router.refresh();
     }
     setPendingId(null);
@@ -60,6 +69,7 @@ export function EventsTable({ events }: { events: EventRecord[] }) {
       await supabase.storage.from(STORAGE_BUCKETS.eventImages).remove([path]);
     }
 
+    await revalidatePublicEvents();
     router.refresh();
     setPendingId(null);
   }

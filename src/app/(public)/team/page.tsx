@@ -9,8 +9,6 @@ export const metadata: Metadata = {
   description: "Meet the GESS executive team — photos, roles, and profiles.",
 };
 
-export const revalidate = 21600;
-
 export default async function TeamPage() {
   const team = await getTeamMembers();
 

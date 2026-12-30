@@ -1,14 +1,28 @@
 "use client";
 
 import Image from "next/image";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Reveal } from "@/components/public/reveal";
 import { GEOMATICS_TOPICS, SCHULICH_GEOMATICS_URL } from "@/lib/geomatics";
 import { cn } from "@/lib/utils";
 
 export function GeomaticsExplorer() {
   const [active, setActive] = useState(0);
+  const [shown, setShown] = useState<number[]>([0]);
   const current = GEOMATICS_TOPICS[active];
+
+  function selectTopic(index: number) {
+    setActive(index);
+    setShown((currentShown) =>
+      currentShown.includes(index) ? currentShown : [...currentShown.slice(-1), index],
+    );
+  }
+
+  useEffect(() => {
+    if (shown.length <= 1) return;
+    const timer = window.setTimeout(() => setShown([active]), 500);
+    return () => window.clearTimeout(timer);
+  }, [active, shown.length]);
 
   return (
     <div id="geomatics" className="scroll-mt-24">
@@ -39,26 +53,29 @@ export function GeomaticsExplorer() {
       <div className="grid gap-6 lg:grid-cols-[1.15fr_0.85fr]">
         <Reveal className="relative">
           <div className="relative aspect-[16/11] overflow-hidden border border-gess-border bg-gess-surface">
-            {GEOMATICS_TOPICS.map((topic, index) => (
-              <div
-                key={topic.id}
-                className={cn(
-                  "absolute inset-0 transition-opacity duration-500",
-                  index === active ? "opacity-100" : "opacity-0",
-                )}
-                aria-hidden={index !== active}
-              >
-                <Image
-                  src={topic.image}
-                  alt=""
-                  fill
-                  sizes="(max-width: 1024px) 100vw, 60vw"
-                  className="object-cover transition duration-700"
-                  priority={index === 0}
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
-              </div>
-            ))}
+            {shown.map((index) => {
+              const topic = GEOMATICS_TOPICS[index];
+              return (
+                <div
+                  key={topic.id}
+                  className={cn(
+                    "absolute inset-0 transition-opacity duration-500",
+                    index === active ? "opacity-100" : "opacity-0",
+                  )}
+                  aria-hidden={index !== active}
+                >
+                  <Image
+                    src={topic.image}
+                    alt=""
+                    fill
+                    sizes="(max-width: 1024px) 100vw, 60vw"
+                    className="object-cover transition duration-700"
+                    priority={index === 0}
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
+                </div>
+              );
+            })}
 
             <div className="absolute inset-x-0 bottom-0 p-6 sm:p-8">
               <p className="text-meta text-[#5BA8A8]">{current.tag}</p>
@@ -84,8 +101,8 @@ export function GeomaticsExplorer() {
               <Reveal key={topic.id} delay={80 + index * 40}>
                 <button
                   type="button"
-                  onClick={() => setActive(index)}
-                  onMouseEnter={() => setActive(index)}
+                  onClick={() => selectTopic(index)}
+                  onMouseEnter={() => selectTopic(index)}
                   className={cn(
                     "group flex w-full cursor-pointer items-stretch gap-3 border p-3 text-left transition duration-300",
                     selected
@@ -99,6 +116,7 @@ export function GeomaticsExplorer() {
                       alt=""
                       fill
                       sizes="80px"
+                      unoptimized
                       className="object-cover transition duration-500 group-hover:scale-110"
                     />
                   </div>

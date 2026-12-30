@@ -3,8 +3,8 @@ import { NextResponse } from "next/server";
 import { assertActiveExecApi } from "@/lib/admin-api";
 
 /**
- * Authenticated portal helper — bust public ISR after profile/event edits.
- * (Database webhooks also hit /api/revalidate; this covers when webhooks are missing.)
+ * Authenticated portal helper — bust public page cache after profile/event edits.
+ * Database webhooks also hit /api/revalidate; this covers portal writes immediately.
  */
 export async function POST(request: Request) {
   const auth = await assertActiveExecApi();

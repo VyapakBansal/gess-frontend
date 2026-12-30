@@ -12,7 +12,7 @@ import {
   Select,
   Textarea,
 } from "@/components/ui/form";
-import { EVENT_TAGS, STORAGE_BUCKETS } from "@/lib/constants";
+import { EVENT_TAGS, STORAGE_BUCKETS, STORAGE_CACHE_CONTROL } from "@/lib/constants";
 import { optimizeImage } from "@/lib/image";
 import { createClient } from "@/lib/supabase/client";
 import type { EventRecord } from "@/lib/types";
@@ -79,7 +79,7 @@ export function EventForm({
         const { error: uploadError } = await supabase.storage
           .from(STORAGE_BUCKETS.eventImages)
           .upload(uploadedPath, optimized, {
-            cacheControl: "3600",
+            cacheControl: STORAGE_CACHE_CONTROL,
             upsert: false,
             contentType: optimized.type,
           });
@@ -226,6 +226,7 @@ export function EventForm({
                 src={preview}
                 alt=""
                 fill
+                sizes="(max-width: 768px) 100vw, 576px"
                 className="object-cover"
                 unoptimized={preview.startsWith("blob:")}
               />

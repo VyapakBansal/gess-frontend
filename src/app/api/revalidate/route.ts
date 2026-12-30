@@ -23,7 +23,7 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "Invalid JSON body" }, { status: 400 });
   }
 
-  const table = payload.table?.toLowerCase();
+  const table = (payload.table ?? "").toLowerCase();
 
   if (table === "team") {
     revalidatePath("/team");

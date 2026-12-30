@@ -1,6 +1,6 @@
 "use client";
 
-import { STORAGE_BUCKETS } from "@/lib/constants";
+import { STORAGE_BUCKETS, STORAGE_CACHE_CONTROL } from "@/lib/constants";
 import { optimizeImage } from "@/lib/image";
 import { createClient } from "@/lib/supabase/client";
 
@@ -11,7 +11,7 @@ export async function uploadTeamPhoto(memberId: string, file: File) {
   const supabase = createClient();
 
   const { error } = await supabase.storage.from(STORAGE_BUCKETS.teamPhotos).upload(path, optimized, {
-    cacheControl: "3600",
+    cacheControl: STORAGE_CACHE_CONTROL,
     upsert: false,
     contentType: optimized.type,
   });

@@ -29,14 +29,15 @@ export const EVENT_TAGS = [
 export type EventTag = (typeof EVENT_TAGS)[number]["value"];
 export type EventStatus = "upcoming" | "past";
 
-export const REVALIDATE_SECONDS = 21600; // 6 hours ISR fallback
-
 export const DESCRIPTION_MAX = 280;
 
 export const STORAGE_BUCKETS = {
   teamPhotos: "team-photos",
   eventImages: "event-images",
 } as const;
+
+/** Long-lived Storage cache; replacements already use a new timestamped URL. */
+export const STORAGE_CACHE_CONTROL = "31536000";
 
 export const IMAGE_LIMITS = {
   maxWidthOrHeight: 1600,

@@ -23,7 +23,7 @@ export function TeamCard({ member }: { member: TeamMember }) {
             src={member.photo_url}
             alt={`Portrait of ${member.display_name}`}
             fill
-            sizes="(max-width: 768px) 100vw, 25vw"
+            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, (max-width: 1280px) 33vw, 25vw"
             className="object-cover transition duration-500 group-hover:scale-[1.03]"
           />
         ) : (

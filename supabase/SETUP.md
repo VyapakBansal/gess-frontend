@@ -53,16 +53,16 @@ values (
 | `NEXT_PUBLIC_SITE_URL` | Canonical site URL |
 | `RESEND_API_KEY` / `CONTACT_*` | Optional contact email delivery |
 
-## 6. Database webhook → on-demand ISR
+## 6. Database webhook → on-demand revalidation
 
-Create Database Webhooks on `public.team` and `public.events` for INSERT/UPDATE/DELETE:
+Public pages are static until content changes. Create Database Webhooks on `public.team` and `public.events` for INSERT/UPDATE/DELETE:
 
 - URL: `https://YOUR_DOMAIN/api/revalidate`
 - HTTP method: `POST`
 - Header: `x-revalidate-secret: <REVALIDATE_SECRET>`
 - Body must include `"table": "team"` or `"table": "events"`
 
-Public pages also use `revalidate = 21600` (6h) as a fallback.
+Portal edits also call `/api/portal/revalidate` so the public site updates even if a webhook is delayed. There is no timed ISR fallback.
 
 ## 7. Image host allowlist
 

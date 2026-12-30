@@ -6,8 +6,6 @@ import { Reveal } from "@/components/public/reveal";
 import { SITE } from "@/lib/constants";
 import { getFeaturedEvent } from "@/lib/public-data";
 
-export const revalidate = 21600;
-
 export default async function HomePage() {
   const featured = await getFeaturedEvent();
 

@@ -4,10 +4,10 @@ Public website and authenticated self-serve content portal for the **Geomatics E
 
 ## Stack
 
-- Next.js App Router (Server Components + ISR)
+- Next.js App Router (static public pages)
 - TypeScript + Tailwind CSS v4
 - Supabase Auth, Postgres, Storage
-- Webhook-driven on-demand revalidation
+- Webhook-driven on-demand revalidation when team or event data changes
 
 ## Local development
 

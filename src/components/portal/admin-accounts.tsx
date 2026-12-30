@@ -134,6 +134,7 @@ export function AddMemberForm() {
                 src={preview}
                 alt=""
                 fill
+                sizes="180px"
                 className="object-cover"
                 unoptimized={preview.startsWith("blob:")}
               />

@@ -11,8 +11,6 @@ export const metadata: Metadata = {
   description: "Mission, geomatics overview, and how GESS operates.",
 };
 
-export const revalidate = 21600;
-
 export default function AboutPage() {
   return (
     <div className="pt-24">
